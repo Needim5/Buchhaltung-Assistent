@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: buchhaltung-api
+    runtime: node
+    rootDir: .
+    buildCommand: npm install && npm run build -w apps/api
+    startCommand: npm run start -w apps/api
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.14.0
+      - key: PORT
+        value: 4000
+      - key: JWT_SECRET
+        generateValue: true
+
